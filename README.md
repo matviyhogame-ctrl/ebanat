@@ -1,29 +1,28 @@
 # WILD CO-OP
 
-Low-poly 3D browser survival game prototype.
+Browser-based low-poly 3D survival game for 1–4 players.
 
-## Run locally
-1. Install Node.js LTS.
-2. Open a terminal in this folder.
-3. Run `npm install`.
-4. Run `npm start`.
-5. Open http://localhost:3000.
+## Play without installing Node.js
 
-## Controls
-- WASD: move
-- Mouse: look
-- Shift: sprint
-- E: gather nearby resources
-- Escape: release mouse
+The game is a static website. It uses Three.js and PeerJS from public CDNs.
+Open the published GitHub Pages website in a modern browser.
+
+## Publish the game
+
+1. Open the repository **Settings → Pages**.
+2. Under **Build and deployment**, choose **GitHub Actions** as the source.
+3. Push to the `main` branch (or run the workflow manually in **Actions**).
+4. Open the URL shown by the **Deploy to GitHub Pages** workflow.
 
 ## Multiplayer
-Enter the same room code on each device. The server supports up to 4 players in a room. For internet play, deploy this Node.js app to a host that supports WebSockets.
 
-## Current prototype
-- First-person 3D low-poly island
-- Trees, rocks and berry bushes
-- Gathering wood, stone and berries
-- Health, hunger and thirst HUD
-- Socket.IO room/player position sync
+Online rooms use PeerJS Cloud for signalling and WebRTC data channels for peer-to-peer player updates. The player who creates a room must stay in the game as the host. Up to four players can join using the same room code. Network restrictions or strict NAT settings may prevent some peer-to-peer connections.
 
-This is an early prototype, not a finished survival game.
+## Controls
+
+- WASD — move
+- Mouse — look
+- Shift — sprint
+- E — gather nearby resources
+
+The ZIP artifact in GitHub Actions is a browser build; it does not require Node.js.
