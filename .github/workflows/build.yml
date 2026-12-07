@@ -1,0 +1,43 @@
+
+name: WILD CO-OP Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package.json
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check server.js
+          node --check game.js
+
+      - name: Create game archive
+        run: |
+          zip -r WILD-COOP.zip index.html style.css game.js server.js package.json README.md
+
+      - name: Upload game build
+        uses: actions/upload-artifact@v4
+        with:
+          name: WILD-COOP-Build
+          path: WILD-COOP.zip
+          retention-days: 14
