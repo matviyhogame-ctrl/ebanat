@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WILD CO-OP — Survival</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="hud">
+    <div class="brand">WILD <b>CO-OP</b><small>LOW-POLY SURVIVAL</small></div>
+    <div class="meters">
+      <div>❤️ ЗДОРОВ'Я <strong id="healthText">100</strong><i><u id="healthBar"></u></i></div>
+      <div>🍖 ГОЛОД <strong id="foodText">100</strong><i><u id="foodBar"></u></i></div>
+      <div>💧 СПРАГА <strong id="waterText">100</strong><i><u id="waterBar"></u></i></div>
+    </div>
+    <div class="online"><span></span><b id="players">СОЛО</b><small id="roomLabel">ОСТРІВ</small></div>
+  </header>
+  <div id="crosshair">+</div>
+  <div id="hint"></div>
+  <footer><div class="bag">🎒 РЮКЗАК　🪵 <b id="wood">0</b>　🪨 <b id="stone">0</b>　🍓 <b id="berries">0</b></div><div class="controls">WASD — рух · МИША — огляд · SHIFT — біг · E — зібрати</div></footer>
+  <section id="menu">
+    <div class="menu-card">
+      <small class="tag">КОМАНДНЕ ВИЖИВАННЯ</small>
+      <h1>WILD <em>CO-OP</em></h1>
+      <p>Ти опинився на дикому острові. Збирай ресурси, досліджуй ліс і виживай разом із друзями.</p>
+      <label>ІМ'Я ГРАВЦЯ<input id="nickname" maxlength="16" value="Мандрівник"></label>
+      <label>КОД КІМНАТИ<input id="room" maxlength="24" value="island-01"></label>
+      <button id="join">УВІЙТИ В КООП</button>
+      <button id="solo" class="secondary">ГРАТИ СОЛО</button>
+      <small class="note">Для гри з друзями сервер має бути запущений і доступний їм через інтернет.</small>
+    </div>
+  </section>
+  <div id="toast"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
